@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İrem Nur Çelen</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Playfair+Display:ital@1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #241717;
+            background: radial-gradient(circle at 68% 30%, rgb(69 51 51 / 0.88) 0%, rgb(50 33 33 / 0.82) 55%, rgb(38 25 25 / 0.96) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Üst Menü */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(42, 28, 28, 0.65);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 0.9rem;
+            margin-left: 5px;
+            margin-top: 4px;
+            opacity: 0.85;
+            letter-spacing: 0;
+        }
+
+        .menu-links a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: opacity 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .menu-links a:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        /* 1. Bölüm: Tam Ekran Giriş Alanı */
+        .hero {
+            max-width: 1380px;
+            width: 100%;
+            height: 100vh;
+            min-height: 620px;
+            margin: 0 auto;
+            padding: 40px 8% 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+        }
+
+        .hero-left {
+            z-index: 10;
+            flex: 1;
+        }
+
+        .welcome-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.65rem;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .hero-left h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 6rem;
+            line-height: 1.02;
+            color: #ffffff;
+            letter-spacing: -2.5px;
+            margin-bottom: 38px;
+        }
+
+        /* Yuvarlak Sosyal Medya Linkleri */
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ffffff;
+            gap: 9px;
+            transition: transform 0.25s ease;
+        }
+
+        .social-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .social-circle svg {
+            width: 23px;
+            height: 23px;
+            fill: currentColor;
+        }
+
+        .social-item span {
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .social-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-item:hover .social-circle {
+            background-color: #ffffff;
+            color: rgb(50 33 33);
+            border-color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Sağ Taraf: Fotoğraf Galerisi & Sağ Ok Butonu */
+        .hero-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 5;
+            margin-top: -10px;
+        }
+
+        .photo-slider {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-img {
+            width: 390px;
+            height: 70vh;
+            max-height: 550px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 28px;
+            display: block;
+            box-shadow: 0 22px 50px rgba(15, 8, 8, 0.45);
+            transition: opacity 0.25s ease;
+        }
+
+        .next-photo-btn {
+            position: absolute;
+            right: -62px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(42, 28, 28, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+
+        .next-photo-btn:hover {
+            background: #ffffff;
+            color: rgb(50 33 33);
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .next-photo-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .photo-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(42, 28, 28, 0.45);
+            padding: 6px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .dot.active {
+            background: #ffffff;
+            transform: scale(1.25);
+        }
+
+        /* Ortak Bölüm Başlık Stilleri */
+        .section-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: rgba(255, 255, 255, 0.78);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.2rem;
+            letter-spacing: -1.5px;
+            margin-bottom: 42px;
+            color: #ffffff;
+        }
+
+        /* 2. Bölüm: Hakkımda */
+        .about-section {
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 8% 110px 8%;
+            scroll-margin-top: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .about-text-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 38px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-text-card p {
+            font-size: 1.08rem;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .about-text-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 26px 30px;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .highlight-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .highlight-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 300;
+        }
+
+        /* İş & Staj Deneyimi Kartı */
+        .experience-wrapper {
+            margin-top: 32px;
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 24px;
+            padding: 36px 38px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .experience-role {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .experience-company {
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .experience-meta {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 6px 16px;
+            border-radius: 999px;
+        }
+
+        .experience-desc {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 300;
+            margin-bottom: 22px;
+        }
+
+        /* 3. Bölüm: Beni Tanıyın & Projelerim */
+        .projects-section {
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 8% 110px 8%;
+            scroll-margin-top: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 26px;
+            padding: 38px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: 0 22px 45px rgba(15, 8, 8, 0.38);
+        }
+
+        .project-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.84);
+            font-weight: 300;
+            margin-bottom: 26px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .tech-tag {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 500;
+            opacity: 0.85;
+            transition: opacity 0.2s, transform 0.2s;
+            align-self: flex-start;
+        }
+
+        .project-link:hover {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* 4. Bölüm: İletişim */
+        .contact-section {
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 100px 8% 90px 8%;
+            scroll-margin-top: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-desc {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.82);
+            font-weight: 300;
+            max-width: 600px;
+            margin-top: -24px;
+            margin-bottom: 42px;
+            line-height: 1.7;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 30px;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .contact-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .contact-card:hover .contact-icon {
+            background-color: #ffffff;
+            color: rgb(50 33 33);
+            border-color: #ffffff;
+        }
+
+        .contact-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .contact-info p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 300;
+            word-break: break-all;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 300;
+        }
+
+        /* Küçük Ekran Uyumu */
+        @media (max-width: 1024px) {
+            .hero-left h1 {
+                font-size: 4.5rem;
+            }
+            .profile-img {
+                width: 340px;
+                height: 64vh;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 850px) {
+            nav {
+                padding: 18px 25px;
+            }
+            .menu-links a {
+                margin-left: 20px;
+                font-size: 0.9rem;
+            }
+            .hero {
+                height: auto;
+                flex-direction: column;
+                text-align: center;
+                padding: 120px 25px 50px 25px;
+            }
+            .hero-left h1 {
+                font-size: 3.6rem;
+            }
+            .social-links {
+                justify-content: center;
+                margin-bottom: 35px;
+            }
+            .hero-right {
+                margin-top: 0;
+            }
+            .profile-img {
+                width: 300px;
+                height: 440px;
+            }
+            .next-photo-btn {
+                right: -46px;
+                width: 38px;
+                height: 38px;
+            }
+            .about-section,
+            .projects-section,
+            .contact-section {
+                padding: 70px 25px 80px 25px;
+            }
+            .experience-card {
+                padding: 28px 24px;
+            }
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <nav>
+        <a href="#" class="logo">İÇ<span>Portfolyo</span></a>
+        <div class="menu-links">
+            <a href="#hakkimda">Hakkımda</a>
+            <a href="#beni-taniyin">Beni Tanıyın</a>
+            <a href="#iletisim">İletişim</a>
+        </div>
+    </nav>
+
+    <!-- 1. Tam Ekran Giriş Bölümü -->
+    <section class="hero">
+        <div class="hero-left">
+            <span class="welcome-text">Kişisel web siteme hoş geldiniz</span>
+            <h1>İrem Nur<br>Çelen</h1>
+
+            <div class="social-links">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/iremnurcelen" target="_blank" class="social-item">
+                    <div class="social-circle">
+                        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </div>
+                    <span>LinkedIn</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/irewmnur" target="_blank" class="social-item">
+                    <div class="social-circle">
+                        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </div>
+                    <span>GitHub</span>
+                </a>
+
+                <!-- E-posta -->
+                <a href="mailto:iremnurcelen37@gmail.com" class="social-item">
+                    <div class="social-circle">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <span>E-posta</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Geçişli Fotoğraf Galerisi -->
+        <div class="hero-right">
+            <div class="photo-slider">
+                <img id="slider-img" src="{{ url_for('static', filename='profil.jpg') }}" alt="İrem Nur Çelen" class="profile-img">
+
+                <button id="next-btn" class="next-photo-btn" title="Sonraki Fotoğraf">
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+
+                <div class="photo-dots" id="photo-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Hakkımda Bölümü -->
+    <section id="hakkimda" class="about-section">
+        <span class="section-subtitle">Kısaca ben</span>
+        <h2 class="section-title">Hakkımda</h2>
+
+        <div class="about-grid">
+            <div class="about-text-card">
+                <p>Merhaba! Ben İrem Nur Çelen. Haliç Üniversitesi Bilgisayar Programcılığı bölümünden 3.40 ortalamayla mezun oldum. Eğitim sürecimde edindiğim teknik altyapıyı; veriyi anlamlandırma, iş süreçlerini analiz etme ve dijital iletişimi stratejik biçimde yönetme hedefleriyle birleştirmeyi planlıyorum.</p>
+                <p>Kariyer yolculuğumda veri analizi ve iş analisti rolleri ekseninde ilerlemeyi; kullanıcı ihtiyaçlarını doğru tanımlayan, Agile ve Scrum metodolojileriyle planlanan ve verilere dayalı karar destek süreçlerine odaklanan projelerde yer almayı hedefliyorum. Bunun yanı sıra sosyal medya yönetimi ve dijital içerik stratejileri alanında kendimi geliştirerek markaların hedef kitleleriyle etkili iletişim kurmasını sağlayacak çalışmalar yürütmeyi amaçlıyorum.</p>
+            </div>
+
+            <div class="about-highlights">
+                <div class="highlight-card">
+                    <h3>Eğitim</h3>
+                    <p>Haliç Üniversitesi — Bilgisayar Programcılığı (Mezun, 3.40 AGNO)</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3>Kariyer Hedeflerim</h3>
+                    <p>Veri Analizi, İş Analisti, Sosyal Medya Yönetimi, Agile & Scrum Süreçleri</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h3>Teknik Altyapı & İlgi Alanları</h3>
+                    <p>Python, SQL, Scrum & Agile Metodolojileri, Dijital İçerik ve Sosyal Medya Stratejileri</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- İş & Staj Deneyimi -->
+        <div class="experience-wrapper">
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">İş Analisti & Proje Yönetimi Stajyeri</h3>
+                        <div class="experience-company">Basefy • İstanbul, Türkiye (Hibrit)</div>
+                    </div>
+                    <span class="experience-meta">Ağustos 2025 – Ekim 2025 • 3 Ay</span>
+                </div>
+
+                <p class="experience-desc">
+                    İş analizi ve proje yönetimi alanlarında deneyim kazandığım staj sürecimde, müşteri ihtiyaçlarını analiz ederek gereksinim dokümanları hazırladım ve yazılım ekipleriyle koordineli çalışarak doğru çözümlerin geliştirilmesini sağladım. Proje planlarının oluşturulması, sprint süreçlerinin yönetimi ve proje takibi sorumluluklarını üstlendim; Scrum ve çevik yöntemler doğrultusunda ekip içi iletişimi optimize ederek Jira ve Trello araçlarıyla yazılım geliştirme yaşam döngüsünü uçtan uca takip ettim.
+                </p>
+
+                <div class="project-tags" style="margin-bottom: 0;">
+                    <span class="tech-tag">İş Analizi</span>
+                    <span class="tech-tag">Gereksinim Dokümantasyonu</span>
+                    <span class="tech-tag">Proje Kontrolü & Desteği</span>
+                    <span class="tech-tag">Agile & Scrum</span>
+                    <span class="tech-tag">Sprint Yönetimi</span>
+                    <span class="tech-tag">Jira</span>
+                    <span class="tech-tag">Trello</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Beni Tanıyın & Projelerim Bölümü -->
+    <section id="beni-taniyin" class="projects-section">
+        <span class="section-subtitle">Neler geliştirdim?</span>
+        <h2 class="section-title">Beni Tanıyın & Projelerim</h2>
+
+        <div class="projects-grid">
+            <!-- Proje 1: HairID -->
+            <div class="project-card">
+                <div>
+                    <span class="project-badge">Bitirme Projesi • iOS Uygulaması</span>
+                    <h3>HairID — Saç Bakım & Analiz Asistanı</h3>
+                    <p>Kullanıcıların saç tipi, saç derisi sağlığı, günlük bakım alışkanlıkları ve cilt alt tonu verilerini karar ağacı (decision-tree) algoritmasıyla analiz ederek kişiye özel bakım rutini ve saç rengi önerileri sunan yerel (native) iOS uygulaması.</p>
+                </div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tech-tag">Swift</span>
+                        <span class="tech-tag">SwiftUI</span>
+                        <span class="tech-tag">Xcode</span>
+                        <span class="tech-tag">Karar Ağacı Modeli</span>
+                        <span class="tech-tag">UX Tasarımı</span>
+                    </div>
+                    <a href="https://github.com/irewmnur/HairID" target="_blank" class="project-link">GitHub Profilinde İncele ↗</a>
+                </div>
+            </div>
+
+            <!-- Proje 2: Patili Günlükler -->
+            <div class="project-card">
+                <div>
+                    <span class="project-badge">Web Programlama • Etkileşimli Platform</span>
+                    <h3>Patili Günlükler — İnteraktif Kedi Bakım Rehberi</h3>
+                    <p>Kedi sahiplerinin bakım ve beslenme süreçlerini kolaylaştırmak amacıyla geliştirilen; içerisinde etkileşimli hesaplayıcılar, bilgilendirici rehberler ve mini oyunlar barındıran çok sayfalı, dinamik web uygulaması.</p>
+                </div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Etkileşimli Arayüz</span>
+                    </div>
+                    <a href="https://github.com/irewmnur/PatiliGunlukler" target="_blank" class="project-link">GitHub Profilinde İncele ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. İletişim Bölümü -->
+    <section id="iletisim" class="contact-section">
+        <span class="section-subtitle">Bana ulaşın</span>
+        <h2 class="section-title">İletişim</h2>
+        <p class="contact-desc">Projeler, iş birlikleri veya kariyer fırsatları hakkında iletişime geçmek için aşağıdaki kanallardan bana ulaşabilirsiniz.</p>
+
+        <div class="contact-grid">
+            <!-- E-posta -->
+            <a href="mailto:iremnurcelen37@gmail.com" class="contact-card">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>E-posta ↗</h3>
+                    <p>iremnurcelen37@gmail.com</p>
+                </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/iremnurcelen" target="_blank" class="contact-card">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>LinkedIn ↗</h3>
+                    <p>linkedin.com/in/iremnurcelen</p>
+                </div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/irewmnur" target="_blank" class="contact-card">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>GitHub ↗</h3>
+                    <p>github.com/irewmnur</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 İrem Nur Çelen — Tüm hakları saklıdır.
+    </footer>
+
+    <!-- Fotoğraf Değiştirme Kodu -->
+    <script>
+        const fotograflar = [
+            "{{ url_for('static', filename='profil.jpg') }}",
+            "{{ url_for('static', filename='profil1.jpg') }}",
+            "{{ url_for('static', filename='profil2.jpg') }}"
+        ];
+
+        let aktifIndex = 0;
+        const imgElement = document.getElementById("slider-img");
+        const nextBtn = document.getElementById("next-btn");
+        const dots = document.querySelectorAll(".dot");
+
+        nextBtn.addEventListener("click", () => {
+            aktifIndex = (aktifIndex + 1) % fotograflar.length;
+            imgElement.style.opacity = 0.2;
+
+            setTimeout(() => {
+                imgElement.src = fotograflar[aktifIndex];
+                imgElement.style.opacity = 1;
+
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle("active", index === aktifIndex);
+                });
+            }, 180);
+        });
+    </script>
+
+</body>
+</html>
